@@ -50,7 +50,9 @@ jobs:
                 timeout_seconds: 300
                 location: US
           YAML
-          cd include/dbt_retention && dbt parse --profiles-dir /tmp/dbt-ci
+          cd include/dbt_retention
+          dbt deps
+          dbt parse --profiles-dir /tmp/dbt-ci
 
       - name: SQLFluff lint (optional)
         continue-on-error: true
