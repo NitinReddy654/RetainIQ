@@ -1,0 +1,12 @@
+retainiq:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      keyfile: "{{ env_var('GCP_SERVICE_ACCOUNT_KEY', '/usr/local/airflow/include/gcp/service_account.json') }}"
+      project: "{{ env_var('GCP_PROJECT_ID', 'your-gcp-project-id') }}"
+      dataset: retainiq_staging
+      threads: 4
+      timeout_seconds: 300
+      location: US

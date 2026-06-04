@@ -1,0 +1,12 @@
+# Local Airflow settings (not committed)
+# Copy and customize for local development
+
+airflow:
+  connections:
+    - conn_id: gcp
+      conn_type: google_cloud_platform
+      extra:
+        extra__google_cloud_platform__key_path: /usr/local/airflow/include/gcp/service_account.json
+        extra__google_cloud_platform__scope: https://www.googleapis.com/auth/cloud-platform
+        extra__google_cloud_platform__project: your-gcp-project-id
+        extra__google_cloud_platform__num_retries: 5

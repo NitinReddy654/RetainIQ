@@ -1,0 +1,6 @@
+project_id       = "your-gcp-project-id"
+region           = "us-central1"
+location         = "US"
+gcs_bucket_name  = "retainiq-raw-your-gcp-project-id"
+credentials_file = "account.json"
+force_destroy    = false

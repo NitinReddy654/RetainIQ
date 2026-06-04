@@ -1,0 +1,19 @@
+checks for raw_subscriptions:
+  - row_count > 0
+  - missing_count(subscription_id) = 0
+  - missing_count(customer_id) = 0
+  - duplicate_count(subscription_id) = 0
+
+checks for raw_transactions:
+  - row_count > 0
+  - missing_count(transaction_id) = 0
+  - missing_count(customer_id) = 0
+
+checks for raw_usage_events:
+  - row_count > 0
+  - missing_count(event_id) = 0
+  - missing_count(customer_id) = 0
+
+checks for raw_support_tickets:
+  - row_count > 0
+  - missing_count(ticket_id) = 0

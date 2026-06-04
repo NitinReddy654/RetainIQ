@@ -1,0 +1,59 @@
+name: RetainIQ CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pandas scikit-learn numpy
+
+      - name: Python syntax check
+        run: |
+          python -m py_compile dags/*.py include/config.py include/soda/check_function.py
+          python -m py_compile include/data_generation/generate_synthetic_data.py
+          python -m py_compile include/ml/*.py
+
+      - name: Run unit tests
+        run: pytest tests/data_generation tests/ml -q
+
+      - name: Install dbt-bigquery
+        run: pip install dbt-bigquery==1.5.3
+
+      - name: dbt parse
+        run: |
+          mkdir -p /tmp/dbt-ci
+          cat > /tmp/dbt-ci/profiles.yml <<'YAML'
+          retainiq:
+            target: ci
+            outputs:
+              ci:
+                type: bigquery
+                method: oauth
+                project: ci-project
+                dataset: retainiq_staging
+                threads: 4
+                timeout_seconds: 300
+                location: US
+          YAML
+          cd include/dbt_retention && dbt parse --profiles-dir /tmp/dbt-ci
+
+      - name: SQLFluff lint (optional)
+        continue-on-error: true
+        run: |
+          pip install sqlfluff==3.0.7
+          sqlfluff lint include/dbt_retention/models --dialect bigquery || true

@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: raw
+    database: "{{ env_var('GCP_PROJECT_ID', 'your-gcp-project-id') }}"
+    schema: retainiq_raw
+    tables:
+      - name: raw_subscriptions
+      - name: raw_transactions
+      - name: raw_usage_events
+      - name: raw_support_tickets
+
+  - name: ml
+    database: "{{ env_var('GCP_PROJECT_ID', 'your-gcp-project-id') }}"
+    schema: retainiq_ml
+    tables:
+      - name: customer_health_scores
+      - name: churn_predictions
+      - name: revenue_at_risk
+      - name: retention_recommendations

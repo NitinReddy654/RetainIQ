@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: mart_customer_health
+    columns:
+      - name: customer_id
+        tests: [not_null]
+  - name: mart_churn_predictions
+    columns:
+      - name: customer_id
+        tests: [not_null]
+  - name: mart_revenue_at_risk
+    columns:
+      - name: customer_id
+        tests: [not_null]
+  - name: mart_retention_recommendations
+    columns:
+      - name: customer_id
+        tests: [not_null]
+      - name: recommendation
+        tests: [not_null]

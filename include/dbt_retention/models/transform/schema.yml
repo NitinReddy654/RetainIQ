@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: dim_customer
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: customer_key
+        tests: [unique, not_null]
+  - name: dim_subscription
+    columns:
+      - name: subscription_id
+        tests: [unique, not_null]
+  - name: dim_product
+    columns:
+      - name: product_code
+        tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+  - name: fct_revenue
+    columns:
+      - name: transaction_id
+        tests: [unique, not_null]
+  - name: fct_usage
+    columns:
+      - name: event_id
+        tests: [unique, not_null]
+  - name: fct_retention
+    columns:
+      - name: customer_id
+        tests: [not_null]

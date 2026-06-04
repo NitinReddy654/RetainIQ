@@ -1,0 +1,32 @@
+checks for customer_health_scores:
+  - row_count > 0
+  - missing_count(customer_id) = 0
+  - values_in_range(health_score):
+      min: 0
+      max: 100
+
+checks for churn_predictions:
+  - row_count > 0
+  - missing_count(customer_id) = 0
+  - values_in_range(churn_probability):
+      min: 0
+      max: 1
+
+checks for revenue_at_risk:
+  - row_count > 0
+  - values_in_range(monthly_revenue_at_risk):
+      min: 0
+
+checks for mart_retention_kpis:
+  - row_count > 0
+
+checks for retention_recommendations:
+  - row_count > 0
+  - missing_count(customer_id) = 0
+  - missing_count(recommendation) = 0
+  - invalid_count(priority) = 0:
+      valid values: ['Critical', 'High', 'Medium', 'Low']
+  - values_in_range(estimated_revenue_recovery):
+      min: 0
+  - values_in_range(revenue_at_risk):
+      min: 0

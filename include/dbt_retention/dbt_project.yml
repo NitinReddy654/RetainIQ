@@ -1,0 +1,34 @@
+name: retainiq
+version: 1.0.0
+config-version: 2
+profile: retainiq
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - target
+  - dbt_packages
+
+models:
+  retainiq:
+    staging:
+      +schema: staging
+      +materialized: view
+    transform:
+      +schema: transform
+      +materialized: table
+    features:
+      +schema: features
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table
+
+vars:
+  churn_lookback_days: 90
+  health_score_window_days: 30
